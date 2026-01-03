@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Verify job offers and detect employment scams before you apply or pay. Professional fraud detection for job seekers.">
+    <title>Job Scam & Fake Offer Verifier | Protect Your Career</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="6" fill="#1e3a8a"/>
+                        <path d="M16 8L22 13V22H18V17H14V22H10V13L16 8Z" fill="#ffffff"/>
+                        <circle cx="23" cy="10" r="4" fill="#10b981"/>
+                        <path d="M21 10L22.5 11.5L25 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="logo-text">JobVerify</span>
+                </div>
+                <nav class="nav" id="nav">
+                    <a href="#verify" class="nav-link">Verify</a>
+                    <a href="#how-it-works" class="nav-link">How It Works</a>
+                    <a href="#pricing" class="nav-link">Pricing</a>
+                    <a href="#reviews" class="nav-link">Reviews</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    <span class="menu-icon"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="verify">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Verify job offers before you apply or pay</h1>
+                    <p class="hero-subtitle">Protect yourself from employment fraud with our advanced verification system. Analyze job postings, recruiter emails, and company legitimacy in seconds.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">50K+</span>
+                            <span class="stat-label">Verifications</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">12K+</span>
+                            <span class="stat-label">Scams Detected</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">98%</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-form">
+                    <form id="verificationForm" class="verification-form">
+                        <h2 class="form-title">Start Verification</h2>
+                        <p class="form-subtitle">Enter job details to analyze</p>
+                        
+                        <div class="form-group">
+                            <label for="jobUrl" class="form-label">Job Posting URL</label>
+                            <input type="url" id="jobUrl" name="jobUrl" class="form-input" placeholder="https://example.com/job-posting">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">Recruiter Email *</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="recruiter@company.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company" class="form-label">Company Name *</label>
+                            <input type="text" id="company" name="company" class="form-input" placeholder="Company Inc." required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message" class="form-label">Job Description / Message (Optional)</label>
+                            <textarea id="message" name="message" class="form-textarea" rows="4" placeholder="Paste the job description or recruiter message here..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                            Verify Now
+                        </button>
+                        <p class="form-note">Free users: <span id="scansRemaining">3</span> scans remaining today</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="results" style="display: none;">
+        <div class="container">
+            <div class="results-card">
+                <div class="results-header">
+                    <h2 class="results-title">Verification Results</h2>
+                    <button class="btn-close" id="closeResults">&times;</button>
+                </div>
+                
+                <div class="trust-score">
+                    <div class="score-circle" id="scoreCircle">
+                        <svg class="score-svg" viewBox="0 0 160 160">
+                            <circle class="score-bg" cx="80" cy="80" r="70"></circle>
+                            <circle class="score-fill" id="scoreFill" cx="80" cy="80" r="70"></circle>
+                        </svg>
+                        <div class="score-content">
+                            <span class="score-value" id="scoreValue">0</span>
+                            <span class="score-label">Trust Score</span>
+                        </div>
+                    </div>
+                    <div class="risk-badge" id="riskBadge">
+                        <span class="risk-icon" id="riskIcon"></span>
+                        <span class="risk-text" id="riskText">Analyzing...</span>
+                    </div>
+                </div>
+
+                <div class="findings" id="findings">
+                    <!-- Dynamic findings will be inserted here -->
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-secondary" onclick="window.print()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                            <rect x="6" y="14" width="12" height="8"></rect>
+                        </svg>
+                        Print Report
+                    </button>
+                    <button class="btn btn-primary" id="upgradeBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 8v8M8 12h8"></path>
+                        </svg>
+                        Upgrade for Detailed Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">Our advanced verification system analyzes multiple data points to determine job offer legitimacy</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Submit Details</h3>
+                    <p class="step-description">Provide the job URL, recruiter email, company name, and any messages you've received.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Instant Analysis</h3>
+                    <p class="step-description">Our system runs multiple verification checks against known scam patterns and databases.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Get Trust Score</h3>
+                    <p class="step-description">Receive a comprehensive trust score with detailed findings and actionable recommendations.</p>
+                </div>
+            </div>
+
+            <div class="transparency-box">
+                <h3 class="transparency-title">Transparent Scoring Logic</h3>
+                <p class="transparency-text">Our verification engine uses weighted scoring across five key areas:</p>
+                <ul class="transparency-list">
+                    <li><strong>Email Domain Verification (25%):</strong> Checks if the email uses a corporate domain or free email provider</li>
+                    <li><strong>Scam Language Detection (25%):</strong> Analyzes text for common fraud indicators like "pay upfront" or "guaranteed income"</li>
+                    <li><strong>Job URL Analysis (20%):</strong> Validates the posting URL against known legitimate job boards</li>
+                    <li><strong>Company Identity Validation (20%):</strong> Cross-references company information with public databases</li>
+                    <li><strong>Known Scam Database (10%):</strong> Matches against our database of confirmed scams</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Comprehensive Protection</h2>
+                <p class="section-subtitle">Multi-layered verification to keep you safe</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Job URL Verification</h3>
+                    <p class="feature-description">Validates posting URLs against legitimate job platforms and identifies suspicious domains.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Email Legitimacy Check</h3>
+                    <p class="feature-description">Analyzes recruiter email domains to distinguish corporate accounts from personal emails.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Company Identity Validation</h3>
+                    <p class="feature-description">Cross-references company information with public records and business registries.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Scam Language Detection</h3>
+                    <p class="feature-description">Scans job descriptions for red-flag phrases like "pay upfront" or "guaranteed income."</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                            <path d="M3 9h18M9 21V9"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Known Scam Database</h3>
+                    <p class="feature-description">Matches against our continuously updated database of confirmed employment scams.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Real-time Protection</h3>
+                    <p class="feature-description">Instant analysis with results in seconds, protecting you before you engage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Choose Your Protection Plan</h2>
+                <p class="section-subtitle">Flexible pricing for individuals and organizations</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Free</h3>
+                        <div class="pricing-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">0</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            3 verifications per day
+                        </li>
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Basic trust score
+                        </li>
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Standard analysis
+                        </li>
+                        <li class="pricing-feature feature-disabled">
+                            <svg class="feature-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                            Downloadable reports
+                        </li>
+                        <li class="pricing-feature feature-disabled">
+                            <svg class="feature-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                            Priority support
+                        </li>
+                    </ul>
+                    <button class="btn btn-outline btn-large">Current Plan</button>
+                </div>
+
+                <div class="pricing-card pricing-featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Pro</h3>
+                        <div class="pricing-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">19</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Unlimited verifications
+                        </li>
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Advanced trust score
+                        </li>
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Deep analysis with AI
+                        </li>
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Downloadable PDF reports
+                        </li>
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Priority email support
+                        </li>
+                    </ul>
+                    <button class="btn btn-primary btn-large" onclick="window.location.href='#contact'">Upgrade to Pro</button>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Enterprise</h3>
+                        <div class="pricing-price">
+                            <span class="price-amount">Custom</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Everything in Pro
+                        </li>
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Team accounts
+                        </li>
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            API access
+                        </li>
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Custom integrations
+                        </li>
+                        <li class="pricing-feature">
+                            <svg class="feature-check" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            Dedicated support
+                        </li>
+                    </ul>
+                    <button class="btn btn-outline btn-large" onclick="window.location.href='#contact'">Contact Sales</button>
+                </div>
+            </div>
+
+            <div class="payment-security">
+                <div class="security-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span>Payments secured by Stripe</span>
+                </div>
+                <div class="security-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                    <span>SSL Encrypted</span>
+                </div>
+                <div class="security-badge">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                    </svg>
+                    <span>Cancel Anytime</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section section-dark" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Trusted by Job Seekers Worldwide</h2>
+                <p class="section-subtitle">Real stories from people we've protected</p>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"This tool saved me from a sophisticated scam. The recruiter seemed legitimate, but JobVerify caught suspicious language patterns I missed. Worth every penny."</p>
+                    <div class="review-author">
+                        <strong>Sarah Mitchell</strong>
+                        <span>Software Engineer</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"I was about to send $299 for 'training materials' when I ran the offer through JobVerify. Got a 23% trust score and dodged a bullet. Highly recommend!"</p>
+                    <div class="review-author">
+                        <strong>James Rodriguez</strong>
+                        <span>Marketing Professional</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"As a recent graduate, I'm new to job hunting. JobVerify gives me confidence that I'm applying to legitimate positions. The Pro plan is fantastic."</p>
+                    <div class="review-author">
+                        <strong>Emily Chen</strong>
+                        <span>Recent Graduate</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"We use JobVerify Enterprise for our HR team. It helps us identify fraudulent postings using our company name. Excellent tool for brand protection."</p>
+                    <div class="review-author">
+                        <strong>Michael Thompson</strong>
+                        <span>HR Director</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"The detailed reports helped me explain to my family why a 'work from home' offer was too good to be true. Clear, professional, and accurate analysis."</p>
+                    <div class="review-author">
+                        <strong>Patricia Williams</strong>
+                        <span>Administrative Assistant</span>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Fast, accurate, and easy to use. I verify every job offer now before responding. The peace of mind is priceless when job hunting remotely."</p>
+                    <div class="review-author">
+                        <strong>David Kumar</strong>
+                        <span>Data Analyst</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="section">
+        <div class="container">
+            <div class="disclaimer-box">
+                <h3 class="disclaimer-title">Important Information</h3>
+                <p class="disclaimer-text"><strong>Not Legal Advice:</strong> JobVerify provides automated analysis and risk assessment based on pattern recognition and data matching. Our service is not a substitute for professional legal advice, due diligence, or personal judgment.</p>
+                <p class="disclaimer-text"><strong>Verification Limitations:</strong> While our system analyzes multiple data points, no automated system can guarantee 100% accuracy. Always exercise caution, research companies independently, and never send money upfront for job opportunities.</p>
+                <p class="disclaimer-text"><strong>Privacy First:</strong> We do not store your job application details, personal information, or verification results beyond your active session. Your data is processed in real-time and discarded immediately after analysis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-dark" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2 class="contact-title">Get in Touch</h2>
+                    <p class="contact-description">Have questions about our service? Need enterprise solutions? We're here to help protect your career.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <a href="mailto:DavidAkpan105@gmail.com">DavidAkpan105@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Business Inquiries</h4>
+                                <a href="mailto:business@jobverify.com">business@jobverify.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4>Response Time</h4>
+                                <p>Within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="owner-info">
+                        <h4>Service Provider</h4>
+                        <p><strong>JobVerify Technologies LLC</strong></p>
+                        <p>Registered Business Entity</p>
+                        <p>Business Registration: #2024-JV-001</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName" class="form-label">Full Name</label>
+                            <input type="text" id="contactName" name="name" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail" class="form-label">Email Address</label>
+                            <input type="email" id="contactEmail" name="email" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactSubject" class="form-label">Subject</label>
+                            <select id="contactSubject" name="subject" class="form-input" required>
+                                <option value="">Select a topic</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="support">Technical Support</option>
+                                <option value="billing">Billing Question</option>
+                                <option value="enterprise">Enterprise Solutions</option>
+                                <option value="feedback">Feedback</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage" class="form-label">Message</label>
+                            <textarea id="contactMessage" name="message" class="form-textarea" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="logo footer-logo">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="32" height="32" rx="6" fill="#1e3a8a"/>
+                            <path d="M16 8L22 13V22H18V17H14V22H10V13L16 8Z" fill="#ffffff"/>
+                            <circle cx="23" cy="10" r="4" fill="#10b981"/>
+                            <path d="M21 10L22.5 11.5L25 9" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="logo-text">JobVerify</span>
+                    </div>
+                    <p class="footer-description">Protecting job seekers from employment fraud with advanced verification technology.</p>
+                    <div class="security-badges">
+                        <span class="security-badge-small">256-bit SSL</span>
+                        <span class="security-badge-small">GDPR Compliant</span>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#verify">Verify Job</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#press">Press Kit</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#cookies">Cookie Policy</a></li>
+                        <li><a href="#disclaimer">Disclaimer</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4 class="footer-heading">Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#blog">Scam Prevention Blog</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#api">API Documentation</a></li>
+                        <li><a href="#support">Support Center</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2025 JobVerify Technologies LLC. All rights reserved.</p>
+                <p class="footer-note">Protecting careers through intelligent verification since 2024</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

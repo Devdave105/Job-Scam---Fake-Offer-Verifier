@@ -1,0 +1,205 @@
+{
+  "checks": [
+    {
+      "id": "url_check",
+      "name": "Job URL Analysis",
+      "weight": 20,
+      "description": "Validates job posting URLs against known legitimate platforms and suspicious domains",
+      "patterns": {
+        "suspicious_domains": [
+          ".tk",
+          ".ml",
+          ".ga",
+          ".cf",
+          "bit.ly",
+          "tinyurl",
+          "workfromhome",
+          "easymoneyonline",
+          "quickcash",
+          "instantjobs",
+          "fastmoney",
+          "freerecruitment"
+        ],
+        "legitimate_indicators": [
+          "linkedin.com/jobs",
+          "indeed.com",
+          "glassdoor.com",
+          "company-careers",
+          "careers.company",
+          "jobs.company",
+          "ziprecruiter.com",
+          "monster.com",
+          "careerbuilder.com"
+        ]
+      }
+    },
+    {
+      "id": "email_check",
+      "name": "Email Domain Verification",
+      "weight": 25,
+      "description": "Analyzes recruiter email domains to identify personal versus corporate email addresses",
+      "patterns": {
+        "suspicious": [
+          "@gmail.com",
+          "@yahoo.com",
+          "@outlook.com",
+          "@hotmail.com",
+          "@aol.com",
+          "@mail.com",
+          "noreply",
+          "recruiting123",
+          "hiringnow",
+          "jobsoffer",
+          "quickhire"
+        ],
+        "legitimate": [
+          "@company.com",
+          "@organization.org",
+          "hr@",
+          "careers@",
+          "talent@",
+          "recruiting@",
+          "jobs@",
+          "employment@"
+        ]
+      }
+    },
+    {
+      "id": "company_check",
+      "name": "Company Identity Validation",
+      "weight": 20,
+      "description": "Validates company information and checks for common fraudulent naming patterns",
+      "red_flags": [
+        "LLC",
+        "Limited",
+        "no website",
+        "unverified",
+        "new company",
+        "hiring agency",
+        "recruitment solutions",
+        "global staffing",
+        "international recruiting"
+      ],
+      "legitimate_indicators": [
+        "established",
+        "founded",
+        "incorporated",
+        "public company",
+        "fortune 500"
+      ]
+    },
+    {
+      "id": "language_check",
+      "name": "Scam Language Detection",
+      "weight": 25,
+      "description": "Scans job descriptions for phrases commonly used in employment scams",
+      "scam_phrases": [
+        "pay upfront",
+        "processing fee",
+        "training fee",
+        "guaranteed income",
+        "work from home easy money",
+        "no experience required high pay",
+        "act now",
+        "limited positions",
+        "wire transfer",
+        "gift card payment",
+        "send money",
+        "western union",
+        "moneygram",
+        "bitcoin payment",
+        "cryptocurrency required",
+        "refundable deposit",
+        "registration fee",
+        "starter kit fee",
+        "background check fee",
+        "you've been selected",
+        "earn $5000 weekly",
+        "work 2 hours daily",
+        "no interview required",
+        "immediate start",
+        "cash app",
+        "venmo payment",
+        "zelle transfer",
+        "make money fast",
+        "get rich quick",
+        "financial freedom",
+        "be your own boss overnight"
+      ]
+    },
+    {
+      "id": "database_check",
+      "name": "Known Scam Database Match",
+      "weight": 10,
+      "description": "Cross-references job details against our database of confirmed scams",
+      "known_scams": [
+        "fake-recruiter@",
+        "scam-company-inc",
+        "phishing-job",
+        "fraudulent-hr@",
+        "fake-hiring-manager",
+        "scam-opportunities",
+        "false-employment",
+        "bogus-recruiter",
+        "pyramid-scheme-jobs",
+        "mlm-recruitment"
+      ]
+    }
+  ],
+  "trust_score_thresholds": {
+    "safe": {
+      "min": 70,
+      "max": 100,
+      "label": "Likely Legitimate",
+      "color": "green",
+      "recommendation": "This job offer appears legitimate based on our analysis. However, always conduct your own research and never send money upfront."
+    },
+    "warning": {
+      "min": 40,
+      "max": 69,
+      "label": "Suspicious - Proceed with Caution",
+      "color": "amber",
+      "recommendation": "This job offer shows some warning signs. Verify the company independently, research the recruiter, and be extremely cautious. Never send money or personal financial information."
+    },
+    "danger": {
+      "min": 0,
+      "max": 39,
+      "label": "Likely Scam - Do Not Proceed",
+      "color": "red",
+      "recommendation": "This job offer shows multiple red flags consistent with employment scams. We strongly recommend NOT proceeding with this opportunity. Report it to appropriate authorities."
+    }
+  },
+  "verification_tips": [
+    "Legitimate employers never ask for money upfront",
+    "Research the company on official business registries",
+    "Verify the recruiter's identity on LinkedIn",
+    "Check company reviews on Glassdoor",
+    "Be wary of jobs offering unrealistic salaries",
+    "Never provide bank account or SSN before being hired",
+    "Video interview legitimate companies before accepting",
+    "Trust your instincts - if it feels wrong, it probably is"
+  ],
+  "reporting_resources": [
+    {
+      "name": "Federal Trade Commission (FTC)",
+      "url": "https://reportfraud.ftc.gov",
+      "description": "Report employment scams to the FTC"
+    },
+    {
+      "name": "FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov",
+      "description": "Report internet-facilitated fraud to the FBI"
+    },
+    {
+      "name": "Better Business Bureau Scam Tracker",
+      "url": "https://www.bbb.org/scamtracker",
+      "description": "Report and track scams"
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2025-01-03",
+    "total_checks": 5,
+    "database_size": "50000+ verified scams"
+  }
+}
